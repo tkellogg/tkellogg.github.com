@@ -481,6 +481,26 @@ blockquote {
   margin-bottom: 3rem; /* Increased from 2rem to 3rem */
 }
 
+@media (max-width: 768px) {
+  .site-content:has(#post) {
+    padding-inline: 0;
+    overflow-wrap: anywhere;
+  }
+
+  #post {
+    padding-inline: 0.5rem;
+  }
+
+  #post :is(iframe, video, canvas) {
+    max-width: 100%;
+  }
+
+  #post :is(pre, table, .katex-display) {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
 #post-image {
   max-height: 300px;
   height: auto;
