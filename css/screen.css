@@ -482,13 +482,28 @@ blockquote {
 }
 
 @media (max-width: 768px) {
-  .site-content:has(#post) {
+  body.post-page {
+    background-color: #fff;
     padding-inline: 0;
+  }
+
+  .post-page .site-content {
+    padding-inline: 0.75rem;
     overflow-wrap: anywhere;
   }
 
+  .post-page .site-content main {
+    padding-top: 0;
+  }
+
   #post {
-    padding-inline: 0.5rem;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  #post h1.title {
+    margin-top: 0;
   }
 
   #post :is(iframe, video, canvas) {
