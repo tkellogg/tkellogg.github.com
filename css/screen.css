@@ -110,12 +110,23 @@ div {
   color: #007bff;
 }
 
+/* Keep the article fold styles in notes-1.css out of the header. */
 .nav-dropdown {
   position: relative;
+  margin: 0;
+  border: 0;
+  padding: 0;
 }
 
-.nav-dropdown summary {
+.nav-dropdown > summary {
+  display: list-item;
+  font-weight: inherit;
+  padding: 0;
   cursor: pointer;
+}
+
+.nav-dropdown[open] > summary {
+  margin-bottom: 0;
 }
 
 .nav-submenu a {
