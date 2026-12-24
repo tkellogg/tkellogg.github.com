@@ -105,8 +105,33 @@ div {
   transition: color 0.3s ease;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-dropdown summary:hover {
   color: #007bff;
+}
+
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown summary {
+  cursor: pointer;
+}
+
+.nav-submenu a {
+  display: block;
+  padding: 0.5rem 1rem;
+}
+
+@media (min-width: 769px) {
+  .nav-submenu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
 }
 
 .menu-toggle {

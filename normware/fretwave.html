@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#201e1a">
+<title>Fretwave • Guitar tuner & tempo</title>
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#241f19;--paper:#fff1cc;--gap:clamp(12px,2svh,19px);--orange:#fa5525}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px 0 32px;color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;background:radial-gradient(ellipse at 45% 20%,#ffffff12,transparent 74%),repeating-linear-gradient(45deg,#0003 0 1px,transparent 1px 4px),repeating-linear-gradient(-45deg,#fff1 0 1px,transparent 1px 4px),#1c1b19}
+body:before,main:before,.meter:after{content:"";position:absolute;inset:0;pointer-events:none;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjgiIG51bU9jdGF2ZXM9IjMiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjbikiIG9wYWNpdHk9Ii41NSIvPjwvc3ZnPgo=);opacity:.4;mix-blend-mode:overlay;border-radius:inherit}
+body:before{position:fixed}
+main{position:relative;isolation:isolate;width:min(94vw,464px);padding:22px clamp(15px,5vw,26px) 19px;border-radius:26px;text-align:center;background:linear-gradient(115deg,#ff753d,#f65421 52%,#e84a1b);box-shadow:inset 0 2px 2px #ffb88b,inset 0 0 0 4px #90290935,inset 0 -3px 4px #76210d99,0 6px #952e12,0 9px #491e11,0 15px 14px #000a,0 34px 60px #0009}
+main:before{opacity:.73}
+i{position:absolute;top:15px;left:15px;width:13px;height:13px;border-radius:50%;background:linear-gradient(48deg,transparent 40%,#27251f 45% 54%,#eee8d5 58%,transparent 60%),radial-gradient(at 28% 20%,#fff6da,#aca48d 39%,#625d50 74%,#ddd6c4);box-shadow:0 1px 1px #ffab72,0 0 0 1px #5c2a17,0 2px 3px #0008}
+i:nth-child(even){left:auto;right:15px;transform:rotate(78deg)}
+i:nth-child(n+3){top:auto;bottom:15px;transform:rotate(30deg)}
+i:nth-child(4){transform:rotate(-70deg)}
+header{width:92%;margin:0 auto var(--gap);color:#fff2cd;filter:drop-shadow(0 2px #aa3516)}
+header svg,#dial{display:block;width:100%}
+button,select{appearance:none;-webkit-appearance:none;border:0;font:inherit;color:inherit;cursor:pointer;background:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,.row,nav,.group,.bottom,#strings,#state{display:flex;align-items:center;justify-content:center}
+button,select,.pulse,.controls{font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:14px}
+button{gap:10px;user-select:none;-webkit-user-select:none}
+button:focus-visible,select:focus-visible{outline:3px solid #195c96;outline-offset:2px}
+nav,.group,#strings{background:#1a1714;border-radius:10px;gap:4px;padding:4px;box-shadow:0 2px 1px #ff9662,0 -2px 2px #8b2b0e}
+nav button,.group button,#start,#gear,#tap{height:43px;flex:1;border-radius:6px;background:linear-gradient(#413f38,#292821 90%,#181712);color:#fff2ce;box-shadow:inset 0 1px #ffffff47,0 2px 2px #000a}
+nav button:before,#auto:before,#state:before{content:"";width:8px;height:8px;border-radius:50%;background:#181711;box-shadow:inset 0 1px 2px #000,0 1px #fff4}
+nav button[aria-pressed=true],.group button[aria-pressed=true],#start:active,#gear:active,#tap:active{background:#24221d;box-shadow:inset 0 3px 7px #090704}
+nav button[aria-pressed=true]:before,#auto[aria-pressed=true]:before,#state.live:before{background:#ffb52e;box-shadow:0 0 7px #ff8422,0 0 1px 1px #160e03,inset 0 1px 2px #fffdc4}
+.meter{position:relative;margin:var(--gap) 0 0;border:7px solid #25221d;border-radius:13px;overflow:hidden;background:radial-gradient(ellipse at 50% 32%,#fff9df,#f7e7bd 74%,#dbc69a);box-shadow:inset 0 4px 9px #56360e61,0 -2px 2px #8f2e13,0 2px 1px #ff9662,0 4px 7px #69140455}
+.meter:after{mix-blend-mode:multiply;opacity:.17}
+.face{position:relative;container-type:inline-size;aspect-ratio:516/286}
+.reading{position:absolute;bottom:4%;width:100%}
+#note,#bpm{font-weight:900;font-size:23cqw;letter-spacing:-.055em;line-height:1}
+sub{font-size:.38em;vertical-align:baseline;letter-spacing:-.02em}
+#freq,#state{font:700 clamp(12px,3.4vw,14px)/1.3 "Courier New",monospace}
+#freq{margin-top:1.1cqw}
+#dial text{font:bold 17px "Courier New",monospace}
+#dial .legend{font:800 13px Arial,sans-serif;letter-spacing:2px}
+#hint,#guide{border-top:1px solid #927e5666;margin:0 5%;padding:11px 0 12px;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+#hint.gold{color:#9b2c11}
+.row{justify-content:space-between}
+.controls,.group{margin:var(--gap) 0 12px;height:44px}
+.controls label{display:flex;position:relative;align-items:center}
+.controls label:after{content:"";position:absolute;right:1px;width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none;margin-top:-4px}
+select{height:44px;padding:0 20px 0 1px;letter-spacing:.5px;color:#24190e}
+#auto{height:40px;padding:0 11px;border-radius:6px;border:2px solid #302218;font-size:12px}
+#auto[aria-pressed=true]{background:#27231e;color:var(--paper)}
+#strings{gap:3px;padding:5px}
+#strings button{height:69px;flex:1;min-width:0;gap:3px;flex-direction:column;border-radius:5px;background:linear-gradient(#eadfc1,#fff5d7 78%,#e7d5ad 92%,#a89b7e 93%);box-shadow:inset 0 1px #fff8e5,0 2px 2px #0009;letter-spacing:0;padding:0 0 6px;font-size:24px}
+#strings small{font:700 12px monospace;opacity:.72}
+#strings .on,#strings button:active{background:linear-gradient(#c64218,#ff7133 35%,#ff8c4c);box-shadow:inset 0 3px 5px #77240580;padding:0}
+.bottom{margin-top:calc(var(--gap) + 3px);gap:12px}
+#start,#gear,#tap{height:55px;border:2px solid #181712;border-radius:9px;box-shadow:inset 0 1px #fff4,0 3px #16130e,0 5px 5px #5a14078c}
+#gear{flex:0 0 55px}
+#state{gap:9px;margin:19px 15px 0;font-size:12px;color:#291a11}
+#state:before{background:#852c17;flex:none}
+#state.live:before{background:#acf248;box-shadow:0 0 0 2px #282512,0 0 10px #fff8a3}
+.pulse{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;font-size:12px}
+#beats{width:90%;height:16cqw}
+.group{height:46px}
+.group button{height:38px}
+.group button[aria-pressed=true]{color:#ffb045}
+#tap{width:100%;height:77px;background:linear-gradient(#fff5d7,#dfcba1);color:var(--ink)}
+#tap:active{background:#d8c79f}
+dialog{background:#fff1ce;width:min(90%,380px);border:5px solid #241f19;border-radius:12px;color:var(--ink);padding:22px;box-shadow:0 20px 80px #0009}
+dialog::backdrop{background:#100b07ae}
+dialog button{height:40px}dialog input{width:100%;accent-color:#b73612}
+p{font-size:14px;line-height:1.5}h2{margin:0}
+@media(max-height:790px){body{padding:12px 0 20px}main{max-width:416px;padding-top:14px;padding-bottom:13px}header{width:82%}.controls,.group{margin:7px 0}#strings button{height:60px}#tap{height:68px}#state{margin-top:14px}.bottom{margin-top:13px}#start,#gear{height:49px}}
+@media(max-width:480px){body{padding:10px 0 20px}main{width:96vw;padding-inline:4.5vw}header{width:84%}}
+@media(max-width:360px){button,select{font-size:12px;letter-spacing:.5px}#strings button{font-size:20px}#hint,#guide{font-size:13px}}
+.group{height:44px}
+.group button{height:36px}
+#tap{height:79px}
+@media(max-height:790px){#tap{height:70px}}
+</style>
+<main>
+<i></i><i></i><i></i><i></i>
+<header>
+<svg viewBox="0 0 420 60" role="img" aria-label="Fretwave" fill="currentColor">
+<g transform="translate(92 4) skewX(-14)" fill-rule="evenodd">
+<path d="M0 0H37V10H13V19H31V29H13V47H0Z"/>
+<path d="M33 13H45V19Q48 11 57 12V24Q45 23 45 33V47H33Z"/>
+<path id="e" d="M88 33H66Q66 40 72 40Q76 40 77 37H88Q85 48 71 48Q54 48 54 30T72 12Q90 12 88 33M66 26H77Q77 20 72 20Q67 20 66 26"/>
+<path d="M93 13V5H105V13H112V22H105V35Q105 39 112 38V47Q93 51 93 38V22H89V13Z"/>
+<path d="M111 13H123L126 34L131 13H142L146 34L150 13H161L152 47H140L136 28L131 47H119Z"/>
+<path d="M161 24Q162 12 179 12Q194 12 194 24V47H182V43Q179 48 171 48Q159 48 159 38Q159 27 175 26Q182 26 182 23Q182 20 177 20Q173 20 173 24ZM182 32Q171 33 171 37Q171 41 176 40Q182 40 182 32"/>
+<path d="M193 13H206L211 35L216 13H228L217 47H203Z"/>
+<use href="#e" x="171"/>
+</g>
+<path d="M0 20H79L77 26H0ZM0 32H76L74 38H0ZM0 44H73L71 50H0ZM356 20H420V26H354ZM353 32H420V38H351ZM350 44H420V50H348Z"/>
+</svg>
+</header>
+<nav aria-label="Mode"><button aria-pressed="true">Tuner</button><button aria-pressed="false">Tempo</button></nav>
+<section id="tuner">
+<div class="meter">
+<div class="face">
+<svg id="dial" viewBox="-18 -2 516 286" aria-hidden="true"></svg>
+<div class="reading"><div id="note"></div><div id="freq"></div></div>
+</div>
+<div id="hint"></div>
+</div>
+<div class="row controls"><label><select aria-label="Tuning" id="tuning"></select></label>
+<button id="auto" aria-pressed="false">Auto</button></div>
+<div id="strings"></div>
+</section>
+<section id="tempo" hidden>
+<div class="meter">
+<div class="face pulse"><div id="bpm">– –</div><div>Beats per minute</div><canvas id="beats" width="960" height="180"></canvas></div>
+<div id="guide">Strum evenly or tap the beat</div>
+</div>
+<div class="group"><button aria-pressed="false">½×</button><button aria-pressed="true">1×</button><button aria-pressed="false">2×</button></div>
+<button id="tap">Tap tempo</button>
+</section>
+<div class="bottom">
+<button id="start"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="8" y="2" width="6" height="12" rx="3"/><path d="M4 10a7 7 0 0 0 14 0M11 17v4M7 21h8"/></svg><span>Start listening</span></button>
+<button id="gear" aria-label="Settings"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7h4m6 0h10M2 17h10m6 0h4"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg></button>
+</div>
+<div id="state" role="status">Microphone off</div>
+</main>
+<dialog><div class=row><h2>Settings</h2><button aria-label=Close style="font-size:25px">×</button></div><p><label for=ref>Reference pitch · A4 = <b id=hz></b> Hz</label></p><input id=ref type=range min=430 max=450 value=440><button id=reset style="color:#973014">Reset to 440 Hz</button><p>Pick a string to lock its pitch, or use Auto to follow the nearest open string. Pluck one string at a time.</p><p>Tempo tracks repeated attacks. Try one strum per beat. If you play eighth notes, select ½×. Tap tempo works without a microphone.</p><p>Audio stays on your device and is never recorded.</p></dialog>
+<script>
+function pitch(x,sr){
+ const step=Math.max(1,Math.floor(sr/11000)),rate=sr/step,n=Math.floor(x.length/step),max=Math.ceil(rate/55),win=n-max
+ let y=new Float32Array(n),d=new Float32Array(max+1),power=0
+ for(let i=0;i<n;i++){for(let j=0;j<step;j++)y[i]+=x[i*step+j]/step;power+=y[i]**2}
+ if(power/n<0.000003)return
+ let sum=0
+ for(let k=1;k<=max;k++){
+  let v=0
+  for(let i=0;i<win;i++)v+=(y[i]-y[i+k])**2
+  sum+=v;d[k]=v*k/(sum||1)
+ }
+ for(let k=Math.floor(rate/410);k<max-1;k++){
+  if(d[k]<.18&&d[k]<=d[k-1]&&d[k]<d[k+1]){
+   for(let m=2;m<=3&&m*k+2<max;m++){
+    let a=m*k
+    for(let j=a-2;j<=a+2;j++)if(d[j]<d[a])a=j
+    if(d[a]<.25*d[k]&&d[k]>.025){k=a;break}
+   }
+   return rate/(k+.5*(d[k-1]-d[k+1])/(d[k-1]+d[k+1]-2*d[k]))
+  }
+ }
+}
+function estimate(times){
+ if(times.length<4)return
+ let gaps=times.slice(1).map((t,i)=>t-times[i]),best=0,result
+ for(let gap of gaps){
+  if(gap<=0)continue
+  let p=gap
+  while(p<250)p*=2
+  while(p>1500)p/=2
+  let score=0,weight=0,total=0
+  gaps.forEach((g,i)=>{
+   let m=[.5,1,2,3,4].sort((a,b)=>Math.abs(g-a*p)-Math.abs(g-b*p))[0]
+   let w=Math.max(0,1-Math.abs(g/m-p)/(.18*p))*(m===1?1:.52)*.85**(gaps.length-i-1)
+   score+=w
+   if(w){weight++;total+=g/m}
+  })
+  if(score>best&&weight>=gaps.length*.55){best=score;result=60000*weight/total}
+ }
+ return result
+}
+class Onsets{
+ constructor(){this.history=[];this.last=-Infinity}
+ detect(a,t){
+  let flux=0,energy=0
+  for(let i=2;i<a.length;i++){
+   let v=Math.max(0,a[i]-60)
+   flux+=Math.max(0,v-(this.prev?.[i]||0));energy+=v
+   a[i]=v
+  }
+  this.prev=a.slice()
+  let avg=this.history.reduce((s,v)=>s+v,0)/(this.history.length||1)
+  this.history.push(flux)
+  if(this.history.length>22)this.history.shift()
+  if(this.history.length>4&&flux>Math.max(135,avg*2.15,energy*.065)&&t-this.last>145){this.last=t;return true}
+ }
+}
+
+// Work in cents so every string gets the same amount of damping.
+class PitchTracker {
+ constructor(){this.reset()}
+ reset(){
+  this.samples=[]
+  this.last=-Infinity
+  this.value=null
+ }
+ update(f,t){
+  if(t-this.last>250)this.reset()
+  const dt=t-this.last
+  this.last=t
+  this.samples.push(1200*Math.log2(f/440))
+  if(this.samples.length<2)return
+  if(this.samples.length>3)this.samples.shift()
+  // Confirm a fresh pluck before showing it. Ignore isolated octave jumps.
+  if(this.samples.length===2&&Math.abs(this.samples[1]-this.samples[0])>35)return
+  const x=this.samples.slice().sort((a,b)=>a-b)[1]
+  if(this.value===null||Math.abs(x-this.value)>65)this.value=x
+  else {
+   const delta=x-this.value
+   const movement=Math.max(0,Math.min(1,(Math.abs(delta)-3)/14))
+   const tau=285-230*movement
+   this.value+=delta*(1-Math.exp(-dt/tau))
+  }
+  return 440*2**(this.value/1200)
+ }
+}
+
+</script><script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const tunings={'Standard':[40,45,50,55,59,64],'Drop D':[38,45,50,55,59,64],'Half step down':[39,44,49,54,58,63],'D standard':[38,43,48,53,57,62],'Drop C':[36,43,48,53,57,62],'Open G':[38,43,50,55,59,62],'Open D':[38,45,50,54,57,62],'DADGAD':[38,45,50,55,57,62]}
+let notes,lock=0,current=0,tempo=false,stream,ctx,source,ana,raf,last=0,beats=[],factor=1,manual=false,detector,history=[],rate,error=''
+const name=m=>'C C♯ D E♭ E F F♯ G A♭ A B♭ B'.split(' ')[m%12],hz=m=>+$('#ref').value*2**((m-69)/12)
+const tolerance=2
+function point(i,r){let a=i*.026;return [240+r*Math.sin(a),258-r*Math.cos(a)]}
+let marks=''
+for(let i=-50;i<=50;i++){
+ let major=i%10===0,c=Math.abs(i)<=tolerance?'#c53616':major?'#27231f':'#5e5040'
+ let [x,y]=point(i,214),[u,v]=point(i,major?184:i%5?204:197),[a,b]=point(i,236)
+ marks+='<line stroke="'+c+'" stroke-width="'+(major?3:1.6)+'" x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'"/>'
+ if(major)marks+='<text text-anchor="middle" x="'+a+'" y="'+(b+5)+'" fill="'+c+'">'+(i>0?'+':'')+i+'</text>'
+}
+marks+='<path d="M33.8 200.75 A214 214 0 0 1 446.2 200.75" stroke="#251f18" stroke-width="2" fill="none"/><g fill="#594735" text-anchor="middle" class="legends"><text class="legend" x="47" y="232">FLAT</text><text class="legend" x="433" y="232">SHARP</text></g>'
+$('#dial').innerHTML=marks+'<g id=needle style="transform-origin:240px 258px;transition:transform .105s linear,opacity .16s;filter:drop-shadow(2px 2px 1px #6c421b40)" fill="#c53616"><path d="M238 43h4l1 74h-6Z"/><circle cx="240" cy="43" r="4"/></g>'
+const tracker=new PitchTracker()
+function show(f){
+ let i=lock
+ if(i===null&&f)i=notes.reduce((a,m,j)=>Math.abs(Math.log(f/hz(m)))<Math.abs(Math.log(f/hz(notes[a])))?j:a,0)
+ if(f&&lock===null&&current!==null&&current!==i){
+  const distance=j=>Math.abs(1200*Math.log2(f/hz(notes[j])))
+  if(distance(current)<distance(i)+20)i=current
+ }
+ current=i
+ let m=notes[i],c=f?1200*Math.log2(f/hz(m)):0
+ const inTune=Math.abs(c)<=tolerance+1e-9
+ const rounded=Number(c.toFixed(Math.abs(c)<10?1:0))
+ const deviation=(rounded>0?'+':'')+rounded+' cent'+(Math.abs(rounded)===1?'':'s')
+ $('#needle').style.transform='rotate('+Math.max(-50,Math.min(50,c))*.026+'rad)'
+ $('#needle').style.opacity=f?1:stream?.15:m?1:.35
+ $('#note').innerHTML=m?name(m)+'<sub>'+(Math.floor(m/12)-1)+'</sub>':'–'
+ $('#freq').textContent=f?f.toFixed(1)+' Hz':m?hz(m).toFixed(2)+' Hz target':'Auto detect'
+ $('#hint').textContent=!f?(stream?'Pluck '+(m?'string '+(6-i):'a string'):m?'String '+(6-i)+' · '+(i===0?'Low ':i===5?'High ':'')+name(m):'Play any open string'):deviation+' · '+(inTune?'✓ In tune':c>0?'Tune down ↓':'Tune up ↑')
+ $('#hint').classList.toggle('gold',!!f&&!inTune)
+ $('#auto').ariaPressed=String(lock===null)
+ all('#strings button').forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',String(lock===j))})
+}
+function select(i){lock=i;tracker.reset();show()}
+function setup(){
+ notes=tunings[$('#tuning').value];$('#strings').replaceChildren()
+ notes.forEach((m,i)=>{let b=document.createElement('button');b.innerHTML='<small>'+(6-i)+'</small><span>'+name(m)+'</span>';b.style.setProperty('--w',5-i*.76+'px');b.onclick=()=>select(i);$('#strings').append(b)})
+ select(lock)
+}
+Object.keys(tunings).forEach(t=>$('#tuning').add(new Option(t,t)))
+$('#tuning').onchange=setup;$('#auto').onclick=()=>select(null)
+$('#gear').onclick=()=>$('dialog').showModal();$('dialog button').onclick=()=>$('dialog').close()
+$('#ref').value=localStorage.pitchRef||440
+$('#ref').oninput=()=>{localStorage.pitchRef=$('#hz').textContent=$('#ref').value;select(lock)}
+$('#reset').onclick=()=>{$('#ref').value=440;$('#ref').oninput()}
+setup();$('#ref').oninput()
+const g=$('canvas').getContext('2d')
+function graph(){
+ g.clearRect(0,0,960,180)
+ for(let i=0;i<80;i++){let h=history[history.length-80+i]||5;g.fillStyle=h>65?'#c53616':'#493f35';g.fillRect(12*i+3,90-h/2,6,h)}
+}
+function display(){
+ $('#bpm').textContent=rate?Math.round(rate*factor):'– –'
+ $('#guide').textContent=rate?(manual?'Tapped tempo':'Live tempo'):(beats.length?'Keep going…':stream?'Play a steady rhythm':'Strum evenly or tap the beat')
+}
+function clearBeat(){beats=[];rate=null;history=[];manual=false;detector=new Onsets();display();graph()}
+function beat(t,tap){
+ if(tap!==manual||t-beats.at(-1)>2000)clearBeat()
+ manual=tap;beats.push(t);if(beats.length>11)beats.shift()
+ rate=estimate(beats);display()
+ if(tap){history.push(6,6,6,6,150);graph()}
+}
+$('#tap').onclick=()=>beat(performance.now(),true)
+all('.group button').forEach((b,i)=>b.onclick=()=>{factor=[.5,1,2][i];all('.group button').forEach(x=>x.ariaPressed=String(x===b));display()})
+all('nav button').forEach((b,i)=>b.onclick=()=>{
+ if(tempo===!!i)return
+ tempo=!!i;$('#tuner').hidden=tempo;$('#tempo').hidden=!tempo;all('nav button').forEach(x=>x.ariaPressed=String(x===b));configure()
+})
+function configure(){
+ clearBeat();select(lock);last=0
+ if(ana)ana.fftSize=tempo?1024:ctx.sampleRate>64000?8192:4096
+}
+function frame(t){
+ raf=requestAnimationFrame(frame)
+ if(t-last<(tempo?12:55))return
+ last=t
+ if(tempo){
+  if(manual&&t-beats.at(-1)<3500)return
+  if(manual||t-beats.at(-1)>2500)clearBeat()
+  let a=new Uint8Array(160);ana.getByteFrequencyData(a)
+  let hit=detector.detect(a,t)
+  if(hit)beat(t,false)
+  history.push(hit?160:Math.max(5,Math.min(64,detector.history.at(-1)/15)));if(history.length>80)history.shift();graph()
+ }else{
+  let a=new Float32Array(ana.fftSize);ana.getFloatTimeDomainData(a)
+  let f=pitch(a,ctx.sampleRate)
+  if(f){
+   const stable=tracker.update(f,t)
+   if(stable)show(stable)
+  }else if(t-tracker.last>850&&tracker.samples.length){tracker.reset();show()}
+ }
+}
+function stop(){
+ cancelAnimationFrame(raf);stream?.getTracks().forEach(t=>t.stop());ctx?.close();stream=ctx=ana=source=null
+ $('#start span').textContent='Start listening';$('#state').textContent=error||'Microphone off';$('#state').classList.remove('live');configure()
+}
+$('#start').onclick=async()=>{
+ error=''
+ if(stream)return stop()
+ $('#start').disabled=true;$('#state').textContent='Waiting for microphone permission…'
+ try{
+ ctx=new (window.AudioContext||window.webkitAudioContext)()
+ let ready=ctx.resume()
+ stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})
+ await ready
+ source=ctx.createMediaStreamSource(stream);ana=ctx.createAnalyser();ana.smoothingTimeConstant=0;ana.maxDecibels=-12;source.connect(ana)
+ stream.getAudioTracks()[0].onended=stop
+ configure();$('#start span').textContent='Stop listening';$('#state').textContent='Listening · On device';$('#state').classList.add('live');raf=requestAnimationFrame(frame)
+ }catch(e){error=e.name==='NotAllowedError'?'Allow microphone access in browser settings, then retry.':'Mic unavailable. Open in Safari or Chrome and check your input.';stop()}
+ finally{$('#start').disabled=false}
+}
+window.addEventListener('pagehide',stop)
+
+</script></html>

@@ -81,6 +81,14 @@
                 <li><a href="/blog">Blog</a></li>
                 <li><a href="https://substack.com/@timkellogg1" target="_blank">Substack</a></li>
                 <li><a href="/projects">Projects</a></li>
+                <li>
+                    <details class="nav-dropdown">
+                        <summary>Normware</summary>
+                        <div class="nav-submenu">
+                            <a href="/normware/fretwave.html">Fretwave</a>
+                        </div>
+                    </details>
+                </li>
                 <!--<li><a href="/projects/consulting">Hire</a></li>-->
                 <li><a href="/contact">Contact</a></li>
             </ul>
@@ -114,6 +122,17 @@
     </footer>
 
     <script>
+        const dropdown = document.querySelector('.site-nav .nav-dropdown');
+        document.addEventListener('click', event => {
+            if (!dropdown.contains(event.target)) dropdown.open = false;
+        });
+        dropdown.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && dropdown.open) {
+                dropdown.open = false;
+                dropdown.querySelector('summary').focus();
+            }
+        });
+
         document.querySelector('.menu-toggle').addEventListener('click', function() {
             document.querySelector('.nav-links').classList.toggle('active');
             this.classList.toggle('active');
