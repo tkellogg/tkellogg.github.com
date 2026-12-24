@@ -105,8 +105,7 @@ div {
   transition: color 0.3s ease;
 }
 
-.nav-links a:hover,
-.nav-dropdown summary:hover {
+.nav-links a:hover {
   color: #007bff;
 }
 
@@ -119,29 +118,93 @@ div {
 }
 
 .nav-dropdown > summary {
-  display: list-item;
+  display: flex;
+  align-items: center;
+  gap: .4em;
   font-weight: inherit;
   padding: 0;
   cursor: pointer;
 }
 
-.nav-dropdown[open] > summary {
-  margin-bottom: 0;
+.nav-dropdown > summary::-webkit-details-marker { display: none; }
+
+.nav-dropdown > summary::before {
+  content: "";
+  width: 15px;
+  height: .82em;
+  transform: skew(-18deg);
+  background: repeating-linear-gradient(90deg, #fa5525 0 3px, transparent 3px 6px);
 }
 
-.nav-submenu a {
+.nav-dropdown > summary::after {
+  content: "";
+  width: .4em;
+  height: .4em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.nav-dropdown[open] > summary { margin-bottom: 0; }
+.nav-dropdown[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+
+.nav-submenu {
+  width: min(16rem, 100%);
+  margin-top: .5rem;
+}
+
+.nav-submenu .fretwave {
   display: block;
-  padding: 0.5rem 1rem;
+  padding: 0 12px 12px;
+  border: 3px solid #181613;
+  border-radius: 14px;
+  background: url(/images/fretwave.svg) center 13px / 100% auto no-repeat,
+              repeating-linear-gradient(115deg, #ffffff08 0 1px, transparent 1px 4px), #292620;
+  box-shadow: inset 0 2px #ffffff40, 0 4px #181613, 0 12px 24px #241f1933;
+}
+
+.fretwave svg {
+  display: block;
+  width: 100%;
+  margin-top: 23%;
+  border: 3px solid #171612;
+  border-radius: 6px;
+}
+
+.fretwave span:last-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ff682e;
+  color: #171612;
+  margin-top: 10px;
+  padding: 0 10px;
+  border-radius: 4px;
+  font: bold 13px/32px ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.fretwave span:last-child::after { content: "→"; font-size: 21px; }
+.fretwave:is(:hover, :focus-visible) span:last-child { background: #ff9357; }
+
+.fretwave .needle {
+  transform-origin: 120px 82px;
+  transform: rotate(-28deg);
+}
+
+.fretwave:is(:hover, :focus-visible) .needle { transform: rotate(0); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fretwave .needle { transition: transform .45s cubic-bezier(.3, 1.8, .45, 1); }
 }
 
 @media (min-width: 769px) {
   .nav-submenu {
     position: absolute;
-    top: calc(100% + 0.5rem);
-    right: 0;
-    background: white;
-    border-radius: 4px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    top: 100%;
+    right: -2rem;
+    width: 16rem;
   }
 }
 
@@ -188,7 +251,9 @@ div {
     background-color: #ffffff;
     width: 100%;
     display: none;
-    padding: 1rem 0;
+    padding: .5rem 1rem;
+    max-height: calc(100dvh - 60px);
+    overflow-y: auto;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
   }
 
@@ -392,14 +457,6 @@ blockquote {
     align-items: flex-start;
   }
 
-  .nav-links {
-    margin-top: 1rem;
-  }
-
-  .nav-links li {
-    margin-left: 0;
-    margin-right: 1rem;
-  }
 
   .column {
     width: 100%;
