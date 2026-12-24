@@ -1,0 +1,309 @@
+/* The homepage and writing index share a text column and an outer margin. */
+body.journal {
+  --paper: #fbf9f2;
+  --ink: #252821;
+  --pencil: #646458;
+  --rust: #ab4124;
+  --rule: #d8d5c8;
+  --serif: Georgia, "Times New Roman", serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --measure: 940px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0;
+}
+
+.journal .site-nav,
+.journal .site-content,
+.journal .site-footer {
+  max-width: var(--measure);
+  width: 90%;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+.journal .site-header {
+  background: var(--paper);
+  border-color: var(--rule);
+}
+
+.journal .site-title a {
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  color: var(--ink);
+  font: bold 23px var(--serif);
+  letter-spacing: -.045em;
+}
+
+.journal .site-title svg { color: var(--rust); }
+
+.journal .nav-links { background: var(--paper); }
+.journal .nav-links > li > a,
+.journal .nav-dropdown summary { font-size: 16px; }
+.journal .site-footer { background: transparent; border-top: 1px solid var(--rule); }
+
+.notebook main {
+  font: 20px/1.55 var(--serif);
+  padding-bottom: 2rem;
+}
+
+.notebook main a {
+  color: var(--rust);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .16em;
+}
+
+.notebook main a:hover { color: var(--ink); }
+.notebook main p { font: inherit; margin: 0 0 .65em; }
+.notebook main h1,
+.notebook main h3 {
+  font-family: var(--serif);
+  font-weight: bold;
+  letter-spacing: -.04em;
+  line-height: 1.1;
+  margin: 0 0 .4em;
+}
+
+.notebook main h1 { font-size: clamp(42px, 5vw, 60px); }
+.notebook main h1 em { font-weight: normal; }
+.notebook main h3 { font-size: clamp(29px, 3.6vw, 40px); text-wrap: balance; }
+
+.notebook .introduction,
+.notebook figure {
+  display: grid;
+  grid-template-columns: minmax(0, 34rem) 1fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  margin: 0;
+}
+
+.notebook .introduction { align-items: center; margin-bottom: 2.7rem; }
+.notebook .introduction img {
+  grid-area: 1 / 2;
+  justify-self: center;
+  max-width: 100%;
+  height: auto;
+}
+
+.notebook .introduction div { font: inherit; }
+.notebook .introduction nav { display: flex; gap: 1.5em; margin-top: 1.25rem; }
+.notebook .introduction nav,
+.notebook .index-heading a,
+.notebook figcaption a {
+  font: 600 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.notebook .index-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .6rem;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: .65rem;
+}
+
+.notebook .index-heading h1 { margin: 0; }
+.notebook .index-heading h2,
+.notebook .entry-meta,
+.notebook figcaption span,
+.notebook time {
+  font: 13px/1.5 var(--mono);
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  color: var(--pencil);
+}
+
+.notebook .index-heading h2 {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--ink);
+  margin: 0;
+}
+
+.notebook main article { padding: 2rem 0 2.8rem; }
+.notebook main article + article { border-top: 1px solid var(--rule); }
+.notebook main article > :is(h3, p, .entry-meta) { max-width: 34rem; }
+.notebook .entry-meta { margin-bottom: .55rem; color: var(--rust); }
+.notebook .entry-meta time::after { content: " / "; color: var(--pencil); }
+.notebook main h3 a,
+.notebook .entry-list a,
+.notebook .index-heading a,
+.notebook .introduction nav a { color: var(--ink); text-decoration: none; }
+.notebook main :is(h3, .entry-list, .index-heading, nav) a:hover {
+  color: var(--rust);
+  text-decoration: underline;
+}
+
+.notebook figure { margin-top: 1.2rem; }
+.notebook figure img { display: block; width: 100%; height: auto; }
+.notebook figcaption {
+  font: 17px/1.48 var(--serif);
+  color: var(--pencil);
+  margin-top: 1rem;
+}
+
+.notebook figcaption span {
+  display: block;
+  color: var(--rust);
+  margin-bottom: .6rem;
+  padding-top: .6rem;
+  border-top: 1px solid var(--rust);
+  width: max-content;
+}
+
+.notebook figcaption a { display: block; margin-top: .7rem; }
+.notebook .entry-list { list-style: none; padding: 0; margin: 0; }
+.notebook .entry-list li {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  align-items: baseline;
+  padding: .85rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.notebook .entry-list li,
+.notebook .entry-list div { font: 20px/1.4 var(--serif); }
+
+@media (max-width: 960px) {
+  .notebook .introduction,
+  .notebook figure { grid-template-columns: 1fr 12rem; gap: 2rem; }
+}
+
+@media (max-width: 768px) {
+  .notebook .site-content { max-width: 36rem; }
+  .notebook .site-content main { padding-top: 1rem; font-size: 18px; }
+  .notebook .introduction,
+  .notebook figure { display: block; }
+  .notebook .introduction img { float: right; width: 22%; margin: 0 0 .5rem 1rem; }
+  .notebook .introduction nav { gap: 1em; }
+  .notebook figcaption { font-size: 16px; }
+  .notebook figcaption span { display: inline; margin-right: .6rem; border: none; }
+  .notebook .entry-list li { grid-template-columns: 1fr; gap: .2rem; }
+  .notebook .index-heading h2 { font-size: 12px; }
+}
+
+/* Reading pages use the same paper and masthead, with room for wide figures. */
+.journal:not(.notebook) main {
+  max-width: 39rem;
+  margin-inline: auto;
+  font-family: var(--serif);
+  overflow-wrap: anywhere;
+}
+
+.journal:not(.notebook) main :is(h1, h2, h3, h4) {
+  font-family: var(--serif);
+  color: var(--ink);
+  font-weight: bold;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+  scroll-margin-top: 80px;
+}
+
+.journal:not(.notebook) main h1,
+.journal .content-section > h2:first-child {
+  font-size: clamp(2rem, 4.6vw, 2.8rem);
+  line-height: 1.1;
+  margin: 0 0 1rem;
+}
+
+.journal:not(.notebook) main :where(p, ul, ol) {
+  font-size: clamp(18px, 2vw, 20px);
+  line-height: 1.6;
+  margin-bottom: 1.1em;
+}
+
+.journal:not(.notebook) main a:where(:not([class])),
+.journal main :is(.project-link, .view-on-bluesky, .post-item .title) {
+  color: var(--rust);
+  text-underline-offset: .16em;
+}
+
+.journal:not(.notebook) main a:where(:not([class])):hover { text-decoration: underline; }
+.journal main #post,
+.journal main :is(.content-section, .author-page, .thread-page, .threads-branding, .thread-card, .project-card) {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.journal #post { margin-bottom: 2rem; }
+.journal #post #time,
+.journal main :is(.thread-date, .thread-card-date, .author-post-list .post-date) {
+  font: 13px/1.6 var(--mono);
+  color: var(--pencil);
+  text-transform: uppercase;
+  letter-spacing: .045em;
+}
+
+.journal #post :is(video, iframe, canvas, pre) { max-width: 100%; }
+.journal #post :is(table, .katex-display) { display: block; overflow-x: auto; }
+.journal #post table { background: transparent; box-shadow: none; border-radius: 0; }
+.journal #post .banner { background: transparent; border-block: 1px solid var(--rule); }
+.journal #post figcaption { color: var(--pencil); font-size: .9rem; }
+.journal #related { border-top: 1px solid var(--rule); padding-top: 1rem; }
+.journal #related p { font-size: .9rem; }
+.journal .author-badge { background: transparent; }
+
+.notebook .latest-entry img {
+  display: block;
+  max-width: 34rem;
+  max-height: 18rem;
+  width: 100%;
+  object-fit: contain;
+  margin: 1.25rem 0;
+}
+.notebook .latest-entry > a { font-size: 1rem; }
+
+@media (min-width: 900px) {
+  .notebook .latest-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 36%;
+    column-gap: 2rem;
+    align-items: start;
+  }
+  .notebook .latest-entry > * { grid-column: 1; }
+  .notebook .latest-entry img {
+    grid-area: 1 / 2 / 6;
+    align-self: center;
+    margin: 0;
+  }
+}
+
+.journal main .project-card,
+.journal main .thread-card {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  padding-block: 1.2rem;
+  margin: 0;
+  transform: none;
+}
+
+.journal .project-card h3,
+.journal .thread-card-title { font-size: 1.55rem; }
+.journal .project-card p { color: var(--ink); margin-bottom: .5rem; }
+.journal .contact-button { background: var(--rust); border-radius: 2px; }
+.journal .contact-button:hover { background: var(--ink); }
+.journal .project-link { font: 600 15px/1.6 system-ui, sans-serif; }
+.journal .project-link::after,
+.journal .contact-item::after { content: " ↗"; color: var(--rust); }
+.journal .contact-links { display: block; margin: 0; }
+.journal .contact-item {
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+  padding: .8rem 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.2rem;
+}
+.journal .contact-item svg { width: 1.1em; height: 1.1em; margin-right: 1rem; }
+.journal .contact-item::after { margin-left: auto; }
+.journal .thread-link { padding: 0; }
+.journal .threads-list { gap: 0; }
+.journal .thread-link:hover .thread-card-title,
+.journal .contact-item:hover { color: var(--rust); }
+
+@media (max-width: 768px) {
+  .journal .site-content main { padding-top: 1rem; }
+}

@@ -3,14 +3,7 @@ layout: default
 ---
 <style>
   .eigensaber-wrapper {
-    max-width: 780px;
-    margin: 2rem auto 4rem;
-    padding: 2rem 2.5rem;
-    background: radial-gradient(circle at top left, #101322, #05060a 60%);
-    border: 1px solid rgba(120, 220, 255, 0.2);
-    box-shadow: 0 0 40px rgba(0, 255, 204, 0.12);
-    color: #e6f2ff;
-    border-radius: 10px;
+    margin-bottom: 4rem;
   }
 
   .eigensaber-meta {
@@ -18,13 +11,13 @@ layout: default
     text-transform: uppercase;
     letter-spacing: 0.18em;
     font-size: 0.75rem;
-    color: #7fe7ff;
+    color: var(--rust);
     opacity: 0.85;
     margin-bottom: 0.5rem;
   }
 
   .eigensaber-series {
-    color: #7fe7ff;
+    color: var(--rust);
   }
 
   .eigensaber-chapter-heading {
@@ -36,7 +29,7 @@ layout: default
   .eigensaber-chapter-subtitle {
     margin: 0;
     font-size: 0.95rem;
-    color: #a8b9ff;
+    color: var(--rust);
     opacity: 0.9;
   }
 
@@ -51,13 +44,13 @@ layout: default
   }
 
   .eigensaber-nav a {
-    color: #8fe4ff;
+    color: var(--rust);
     text-decoration: none;
-    border-bottom: 1px dotted rgba(143, 228, 255, 0.6);
+    border-bottom: 1px dotted var(--rule);
   }
 
   .eigensaber-nav a:hover {
-    color: #ffffff;
+    color: var(--ink);
     border-bottom-style: solid;
   }
 
@@ -71,14 +64,14 @@ layout: default
     border: none;
     padding: 0.35rem 0.7rem;
     border-radius: 999px;
-    background: rgba(9, 19, 40, 0.9);
-    border: 1px solid rgba(127, 231, 255, 0.35);
+    background: transparent;
+    border: 1px solid var(--rule);
   }
 
   .eigensaber-nav-main a.active {
-    background: linear-gradient(120deg, #00ffd5, #546bff);
+    background: var(--rust);
     border-color: transparent;
-    color: #05060a;
+    color: var(--paper);
     font-weight: 600;
   }
 
@@ -87,7 +80,7 @@ layout: default
   }
 
   .eigensaber-nav-edge span {
-    color: #5a6a9a;
+    color: var(--pencil);
   }
 
   .eigensaber-nav-edge a {
@@ -105,10 +98,13 @@ layout: default
     margin-top: 0.5rem;
   }
 
+  /* The chapter title already appears above the chapter navigation. */
+  .eigensaber-chapter-content > h1:first-child { display: none; }
+
   .eigensaber-chapter-content h1,
   .eigensaber-chapter-content h2,
   .eigensaber-chapter-content h3 {
-    color: #f4fbff;
+    color: var(--ink);
   }
 
   .eigensaber-chapter-content p {
@@ -117,28 +113,22 @@ layout: default
   }
 
   .eigensaber-chapter-content strong {
-    color: #ffffff;
+    color: var(--ink);
   }
 
   .eigensaber-chapter-content code {
-    background: rgba(5, 9, 20, 0.9);
+    background: var(--paper);
     border-radius: 3px;
     padding: 0.05rem 0.2rem;
   }
 
   .eigensaber-nav-bottom {
-    border-top: 1px solid rgba(120, 220, 255, 0.23);
+    border-top: 1px solid var(--rule);
     margin-top: 2.5rem;
     padding-top: 1.5rem;
   }
 
   @media (max-width: 720px) {
-    .eigensaber-wrapper {
-      margin: 1.25rem 0 2.5rem 0;
-      border-radius: 0;
-      padding: 1.5rem 1.25rem 2rem 1.25rem;
-    }
-
     .eigensaber-chapter-heading {
       font-size: 1.6rem;
     }

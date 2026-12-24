@@ -1,0 +1,22 @@
+<ul class="entry-list">
+{% for post in include.entries %}
+  <li>
+    <time datetime="{{ post.date | date: '%F' }}">{{ post.date | date_to_string }}</time>
+    <div>
+      <a href="{{ post.url }}">{{ post.title | escape }}</a>
+      {% if post.author %}
+        {% assign author = site.data.authors[post.author] %}
+        {% if author %}
+          {% assign author_path = '/authors/' | append: post.author %}
+          <a class="author-badge author-badge--compact" href="{{ author.url | default: author_path }}">
+            <img class="author-avatar author-avatar--compact" src="{{ author.avatar }}" alt="{{ author.name }} avatar" loading="lazy" />
+            <span>By {{ author.name }}</span>
+          </a>
+        {% else %}
+          <span class="author-badge author-badge--plain">By {{ post.author }}</span>
+        {% endif %}
+      {% endif %}
+    </div>
+  </li>
+{% endfor %}
+</ul>

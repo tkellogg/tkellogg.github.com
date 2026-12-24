@@ -28,6 +28,7 @@
     {% endif %}
     <link rel="stylesheet" href="/css/screen.css?v={{ site.github.build_revision | default: 'mobile-2' }}">
     <link rel="stylesheet" href="/css/notes-1.css">
+    <link rel="stylesheet" href="/css/notebook.css?v={{ site.github.build_revision }}">
     <script defer src="/public/notes-1.js"></script>
 
     <!-- Open Graph / Facebook -->
@@ -65,11 +66,16 @@
 
     <meta name="socialrails-verification" content="b4792590-9c04-4fdf-a971-d81b70772a7a" data-provider="https://socialrails.com" />
 </head>
-<body{% if page.layout == 'post' %} class="post-page"{% endif %}>
+<body class="journal{% if page.layout == 'post' %} post-page{% elsif page.notebook %} notebook{% endif %}">
     <header class="site-header">
         <nav class="site-nav">
             <div class="site-title">
-                <a href="/">Tim Kellogg</a>
+                <a href="/">
+                    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 8Q12 4 23 5M13 6L6 27M20 5L13 26M29 4L16 16Q23 17 28 28"/>
+                    </svg>
+                    Tim Kellogg
+                </a>
             </div>
             <div class="menu-toggle">
                 <span></span>

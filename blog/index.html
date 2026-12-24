@@ -1,78 +1,31 @@
 ---
 layout: default
 title: Blog
-regenerate: true
+notebook: true
 ---
 
-<p class="blog-description">Technical writing about AI architecture, stateful agents, and what happens when you give AI memory.</p>
+{% assign entries = site.posts | where_exp: "post", "post.is_draft != true" %}
+{% assign latest = entries | first %}
+<header class="index-heading">
+  <h1>Blog</h1>
+  <a href="/blog/atom.xml">Subscribe via Atom ↗</a>
+</header>
 
-<div class="blog-container">
-  <!--<div class="main-content">-->
-  <div>
-    <h2>Latest Post</h2>
-    {% for post in site.posts limit:1 %}
-      <article id="post" class="post">
-        <h3 class="post-title"><a href="{{ post.url }}">{{ post.title }}</a></h3>
-	{% if post.image %}
-		<img src="{{ post.image }}" id="post-image" />
-	{% endif %}
-        <p class="post-meta">
-          {{ post.date | date: "%B %d, %Y" }}
-          {% if post.author %}
-            {% assign author = site.data.authors[post.author] %}
-            {% if author %}
-              <a class="author-byline" href="{{ author.url | default: '/authors/' | append: post.author }}">
-                <img class="author-avatar author-avatar--tiny" src="{{ author.avatar }}" alt="{{ author.name }} avatar" loading="lazy" />
-                <span>by {{ author.name }}</span>
-              </a>
-            {% else %}
-              <span class="author-badge author-badge--plain">by {{ post.author }}</span>
-            {% endif %}
-          {% endif %}
-        </p>
-        <div class="post-content">
-          {% if post.summary %}
-            <p>{{ post.summary | strip_html | truncatewords: 150 }}</p>
-          {% else %}
-            <p>{{ post.excerpt | strip_html | truncatewords: 150 }}</p>
-          {% endif %}
-        </div>
-        <a href="{{ post.url }}" class="read-more">Read More</a>
-      </article>
-    {% endfor %}
-  </div>
-  
-  <aside class="blog-sidebar">
-    <h3>Recent Posts</h3>
-    <ul class="recent-posts">
-      {% for post in site.posts limit:5 offset:1 %}
-        <li>
-          <a href="{{ post.url }}">{{ post.title }}</a>
-          <span class="post-date">{{ post.date | date: "%B %d, %Y" }}</span>
-          {% if post.author %}
-            {% assign author = site.data.authors[post.author] %}
-            {% if author %}
-              <a class="author-byline author-byline--compact" href="{{ author.url | default: '/authors/' | append: post.author }}">
-                <img class="author-avatar author-avatar--tiny" src="{{ author.avatar }}" alt="{{ author.name }} avatar" loading="lazy" />
-                <span>by {{ author.name }}</span>
-              </a>
-            {% else %}
-              <span class="author-badge author-badge--plain">by {{ post.author }}</span>
-            {% endif %}
-          {% endif %}
-        </li>
-      {% endfor %}
-    </ul>
-    
-    <div class="archive-link">
-      <a href="/blog/archive">View All Posts</a>
-    </div>
-    
-    <div class="archive-link">
-      <a href="/blog/atom.xml">
-        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 455.731 455.731" width="2ch" height="2ch" xml:space="preserve" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <rect x="0" y="0" style="fill:#F78422;" width="455.731" height="455.731"></rect> <g> <path style="fill:#FFFFFF;" d="M296.208,159.16C234.445,97.397,152.266,63.382,64.81,63.382v64.348 c70.268,0,136.288,27.321,185.898,76.931c49.609,49.61,76.931,115.63,76.931,185.898h64.348 C391.986,303.103,357.971,220.923,296.208,159.16z"></path> <path style="fill:#FFFFFF;" d="M64.143,172.273v64.348c84.881,0,153.938,69.056,153.938,153.939h64.348 C282.429,270.196,184.507,172.273,64.143,172.273z"></path> <circle style="fill:#FFFFFF;" cx="109.833" cy="346.26" r="46.088"></circle> </g> </g> </g></svg>
-        Subscribe
-      </a>
-    </div>
-  </aside>
+<article class="latest-entry">
+  <div class="entry-meta"><time datetime="{{ latest.date | date: '%F' }}">{{ latest.date | date_to_string }}</time> Latest post</div>
+  <h3><a href="{{ latest.url }}">{{ latest.title | escape }}</a></h3>
+  {% if latest.image %}<img src="{{ latest.image }}" alt="">{% endif %}
+  {% if latest.author %}
+    {% assign author = site.data.authors[latest.author] %}
+    <p>By {% if author %}<a href="{{ author.url }}">{{ author.name }}</a>{% else %}{{ latest.author }}{% endif %}</p>
+  {% endif %}
+  <p>{{ latest.summary | default: latest.description | default: latest.excerpt | strip_html | truncatewords: 150 }}</p>
+  <a href="{{ latest.url }}">Read the post →</a>
+</article>
+
+<div class="index-heading">
+  <h2>Recent posts</h2>
+  <a href="/blog/archive.html">All posts →</a>
 </div>
+{% assign recent = entries | slice: 1, 10 %}
+{% include entry-list.html entries=recent %}
